@@ -39,13 +39,14 @@ export function useProfiles() {
   const deleteProfile = useCallback((id) => {
     if (profiles.length <= 1) return;
     
-    setProfiles(prev => prev.filter(p => p.id !== id));
-    
-    // Se deletou o ativo, seleciona o primeiro
-    if (id === activeProfileId) {
-      const remaining = profiles.filter(p => p.id !== id);
-      setActiveProfileId(remaining[0]?.id);
-    }
+    setProfiles(prev => {
+      const updated = prev.filter(p => p.id !== id);
+      // Se deletou o ativo, seleciona o primeiro dos restantes
+      if (id === activeProfileId) {
+        setActiveProfileId(updated[0]?.id);
+      }
+      return updated;
+    });
   }, [profiles, activeProfileId, setProfiles, setActiveProfileId]);
 
   // Atualizar campo do perfil ativo

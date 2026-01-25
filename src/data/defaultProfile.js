@@ -13,6 +13,10 @@ export const defaultProfile = {
   projectsPath: 'C:\\Projects',
   wslProjectsPath: '~/projects',
   
+  // Languages
+  nodeVersion: 'lts',
+  pythonVersion: '3.12',
+  
   // Databases
   postgresUser: 'postgres',
   postgresPort: '5432',
@@ -23,14 +27,19 @@ export const defaultProfile = {
   awsProfile: 'default',
   awsRegion: 'us-east-1',
   awsAccountId: '',
+  awsSsoUrl: '',
   
   // GCP
   gcpProjectId: '',
   gcpRegion: 'us-central1',
+  gcpZone: 'us-central1-a',
+  gcpConfigName: 'default',
   
   // Azure
   azureSubscription: '',
   azureRegion: 'eastus',
+  azureSubscriptionId: '',
+  azureTenantId: '',
   
   // 1Password
   opVault: 'Development',

@@ -1014,7 +1014,6 @@ export default function WindowsDevSetup() {
   const {
     profiles,
     activeProfile,
-    activeProfileId,
     isConfigComplete,
     setActiveProfileId,
     updateProfile,

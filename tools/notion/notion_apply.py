@@ -29,8 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict
 
 import requests
 
@@ -210,7 +209,7 @@ def main():
             fixed_props[pname] = {"relation": {"database_id": target_id}}
 
         patch_payload = {"properties": fixed_props}
-        updated = http_patch(f"{API_BASE}/databases/{db_id}", token, patch_payload)
+        http_patch(f"{API_BASE}/databases/{db_id}", token, patch_payload)
         print(f"- relations ok: {db_name}")
 
     if args.create_templates:
