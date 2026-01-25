@@ -137,13 +137,13 @@ export default function WindowsDevSetup() {
             </div>
             <div className="flex items-center gap-4">
               <div className="text-right">
-                <div className="text-2xl font-bold text-green-400">{totalProgress}%</div>
+                <div className="text-2xl font-bold text-green-400">{totalProgress.percentage}%</div>
                 <div className="text-xs text-slate-400">{totalStats.completed}/{totalStats.total} itens</div>
               </div>
               <div className="w-24 bg-slate-700 rounded-full h-3 overflow-hidden">
                 <div 
                   className="bg-green-500 h-full transition-all duration-500" 
-                  style={{ width: `${totalProgress}%` }} 
+                  style={{ width: `${totalProgress.percentage}%` }} 
                 />
               </div>
             </div>
