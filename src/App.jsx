@@ -1021,14 +1021,34 @@ export default function WindowsDevSetup() {
     deleteProfile,
   } = useProfiles();
 
+  const progress = useProgress(isConfigComplete);
   const {
     checkedItems,
     totalProgress,
-    totalStats,
     toggleItem,
-    getPhaseProgress,
-  } = useProgress(isConfigComplete);
+    phaseProgress,
+  } = progress;
 
+  const getPhaseProgress = (phaseId) => {
+    // Prefer hook-provided helper if it exists
+    if (typeof progress.getPhaseProgress === 'function') {
+      return progress.getPhaseProgress(phaseId);
+    }
+
+    // Fallback: derive from phaseProgress map if available
+    if (phaseProgress && phaseProgress[phaseId]) {
+      return phaseProgress[phaseId];
+    }
+
+    // Safe default to avoid runtime errors
+    return { completed: 0, total: 0, percentage: 0 };
+  };
+
+  const totalStats = progress.totalStats || {
+    completed: totalProgress?.completed ?? 0,
+    total: totalProgress?.total ?? 0,
+    percentage: totalProgress?.percentage ?? 0,
+  };
   // Gerar scripts com perfil ativo
   const scripts = useMemo(() => generateScripts(activeProfile), [activeProfile]);
 
