@@ -54,7 +54,14 @@ export function githubUsername(value) {
  */
 export function port(value) {
   if (value === null || value === undefined || value === '') return false;
-  const portNum = typeof value === 'string' ? parseInt(value, 10) : value;
+  let portNum;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed === '') return false;
+    portNum = parseInt(trimmed, 10);
+  } else {
+    portNum = value;
+  }
   if (isNaN(portNum)) return false;
   return portNum >= 1024 && portNum <= 65535;
 }
