@@ -149,20 +149,15 @@ export function validateProfile(profile) {
     }
   }
 
-  // Apply field-specific validators for non-empty fields
+  // Apply field-specific validators for fields with values
   for (const [field, { validator, message }] of Object.entries(fieldValidators)) {
-    // Skip if already has error or field is empty (unless required)
+    // Skip if already has an error (e.g. from required-field check)
     if (errors[field]) continue;
 
     const value = profile[field];
-    // Only validate non-empty optional fields
-    if (value && !requiredFields.includes(field)) {
-      if (!validator(value)) {
-        errors[field] = message;
-      }
-    }
-    // For required fields, validate format if present
-    if (requiredFields.includes(field) && value && !validator(value)) {
+
+    // Only validate when a value is present, regardless of whether the field is required
+    if (value && !validator(value)) {
       errors[field] = message;
     }
   }
