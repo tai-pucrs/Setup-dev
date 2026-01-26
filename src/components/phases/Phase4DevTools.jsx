@@ -1,3 +1,4 @@
+import React from 'react';
 import { CheckItem, CodeBlock } from '../ui';
 
 export function Phase4DevTools({ checkedItems, toggleItem, scripts }) {

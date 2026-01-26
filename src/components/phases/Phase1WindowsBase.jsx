@@ -1,3 +1,4 @@
+import React from 'react';
 import { CheckItem, CodeBlock, Alert } from '../ui';
 
 export function Phase1WindowsBase({ checkedItems, toggleItem }) {
