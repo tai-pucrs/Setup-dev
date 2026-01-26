@@ -24,9 +24,17 @@
 // export { Phase1WindowsBase } from './Phase1WindowsBase';
 // ... etc
 
-// Placeholder exports (remover conforme implementar)
-export const phasesPlaceholder = {
-  message: 'Componentes de fase serão extraídos do App.jsx',
-  total: 13,
-  extracted: 0
-};
+// Exports dos componentes de fase
+export { Phase0Config } from './Phase0Config';
+export { Phase1WindowsBase } from './Phase1WindowsBase';
+export { Phase2TerminalWSL } from './Phase2TerminalWSL';
+export { Phase3Languages } from './Phase3Languages';
+export { Phase4DevTools } from './Phase4DevTools';
+export { Phase5Databases } from './Phase5Databases';
+export { Phase6AILLMs } from './Phase6AILLMs';
+export { Phase7MCP } from './Phase7MCP';
+export { Phase8Cloud } from './Phase8Cloud';
+export { Phase9IaC } from './Phase9IaC';
+export { Phase10CICD } from './Phase10CICD';
+export { Phase11Organization } from './Phase11Organization';
+export { Phase12Finalization } from './Phase12Finalization';
