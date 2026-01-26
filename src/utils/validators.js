@@ -64,7 +64,7 @@ export function port(value) {
  */
 export function awsRegion(value) {
   if (!value || typeof value !== 'string') return false;
-  // AWS region format: 2-3 letter region code, direction, number
+  // AWS region format: region code (2-3 letters), location descriptor, and numeric suffix (e.g., us-east-1, aps-south-1)
   const regionRegex = /^[a-z]{2,3}-[a-z]+-\d{1,2}$/;
   return regionRegex.test(value.trim());
 }
